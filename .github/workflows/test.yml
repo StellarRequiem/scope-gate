@@ -1,0 +1,21 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      # the shipped template must authorize NOTHING (deny-by-default is the whole point)
+      - name: template authorizes nothing
+        run: |
+          cp authorizations.template.yaml authorizations.yaml
+          scope-gate github.com/SOME-ORG/SOME-REPO && exit 1 || echo "correctly denied"

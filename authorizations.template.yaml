@@ -1,0 +1,38 @@
+# scope-gate — AUTHORIZATIONS.  The gate DENIES by default.
+#
+# A target is testable ONLY if an entry below with `status: active` lists it `in_scope`
+# (and not `out_of_scope`). Research is legitimate *because* it is authorized — testing
+# anything outside a program's stated scope is the illegitimate kind, and a bad or duplicate
+# report burns researcher reputation. This file is that guardrail.
+#
+# Add a real entry ONLY after you have confirmed, on the program's OWN page:
+#   • the target (repo / contract / domain / host) is in scope,
+#   • automated + AI-assisted tooling is permitted (many programs restrict scanners — confirm),
+#   • the disclosure rules (PoC required? coordinated-disclosure timeline?).
+#
+# Each authorization:
+#   program / platform / url   — what you confirmed scope from
+#   status: active | paused | example     (only `active` authorizes anything)
+#   in_scope / out_of_scope    — patterns (substring or glob): repo URLs, contract addresses, hosts
+#   rules: poc_required / automated_tooling / disclosure / notes
+#   authorized_by / authorized_on
+
+authorizations:
+  # ---- TEMPLATE (status: example → authorizes NOTHING). Copy it, set status: active, and
+  #      narrow `in_scope` to a real, scope-confirmed target before testing anything. ----
+  - program: "EXAMPLE — replace me (template, not active)"
+    platform: example-platform
+    url: https://example.com/program/scope
+    status: example
+    in_scope:
+      - "github.com/SOME-ORG/SOME-REPO"
+    out_of_scope:
+      - "*/test/*"
+      - "*/docs/*"
+    rules:
+      poc_required: true
+      automated_tooling: restricted    # CONFIRM on the program page before relying on this
+      disclosure: coordinated
+      notes: "Replace with a real, scope-confirmed target. Build a runnable PoC; disclose only verified findings."
+    authorized_by: you
+    authorized_on: "2026-01-01"

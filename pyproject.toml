@@ -1,0 +1,26 @@
+[project]
+name = "scope-gate"
+version = "0.1.0"
+description = "A deny-by-default authorization gate for responsible vulnerability research."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "StellarRequiem" }]
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+scope-gate = "scope_gate.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/StellarRequiem/scope-gate"
+Repository = "https://github.com/StellarRequiem/scope-gate"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scope_gate"]
